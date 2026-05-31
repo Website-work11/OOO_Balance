@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО «Баланс» — Бухгалтерские услуги нового формата</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f4f7fc;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #1e2b3c;
+            line-height: 1.4;
+        }
+        /* необычный контейнер-сетка */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* шапка в стиле "рваная линия" */
+        .header-journal {
+            background: #ffffff;
+            padding: 2rem 2rem 1.5rem;
+            margin-bottom: 2rem;
+            clip-path: polygon(0% 0%, 100% 0%, 97% 100%, 3% 100%);
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.05);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #1e5f6e, #2b9b6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .header-contact {
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        /* асимметричная сетка страницы */
+        .magazine-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        /* левая колонка - реквизиты + акции */
+        .sidebar-card {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 32px 8px 32px 8px;
+            box-shadow: 12px 12px 0 #e0e7ef;
+        }
+        .sidebar-card h3 {
+            font-size: 1.8rem;
+            border-left: 6px solid #2b9b6e;
+            padding-left: 15px;
+            margin-bottom: 1rem;
+        }
+        .req-list {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            background: #f0f4fa;
+            padding: 1rem;
+            border-radius: 1rem;
+        }
+        /* правая колонка - основной контент (нестандартное расположение) */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .hero-statement {
+            background: #1e2b3c;
+            color: #f0f7ff;
+            padding: 2rem;
+            border-radius: 48px 0 48px 0;
+            position: relative;
+        }
+        .hero-statement h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        .stats-badge {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+        }
+        /* услуги в виде "отрывных полосок" */
+        .services-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+        .strip-item {
+            background: white;
+            flex: 1;
+            min-width: 180px;
+            padding: 1rem;
+            border-radius: 16px 0 16px 0;
+            border-bottom: 3px solid #2b9b6e;
+            transition: 0.2s;
+        }
+        .strip-item i {
+            font-size: 1.8rem;
+            color: #2b9b6e;
+        }
+        /* калькулятор налогов (встроенный блок) */
+        .tax-block {
+            background: #eef3fc;
+            padding: 1.5rem;
+            border-radius: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+        }
+        .tax-block input, .tax-block select {
+            padding: 0.6rem;
+            border-radius: 2rem;
+            border: 1px solid #cbd5e1;
+        }
+        /* дополнительный блок с цифрами */
+        .numbers-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .number-card {
+            background: white;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 24px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #2b9b6e;
+        }
+        /* форма - необычный стиль */
+        .form-unique {
+            background: #ffffff;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px dashed #2b9b6e;
+            border-radius: 48px 8px 48px 8px;
+        }
+        footer {
+            background: #1e2b3c;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 800px) {
+            .magazine-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-journal">
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>БАЛАНС</h1>
+            <p>бухгалтерские услуги · аудит · налоговый консалтинг</p>
+        </div>
+        <div class="header-contact">
+            <span>Нижний Новгород, пр-кт Гагарина, 102</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="magazine-grid">
+        <!-- Левая колонка: реквизиты и бонус -->
+        <div class="sidebar-card">
+            <h3>ООО «Баланс»</h3>
+            <div class="req-list">
+                ИНН 5262395644<br>
+                ОГРН 1245200015697 от 13.06.2024<br>
+                Уставный капитал 10 000 ₽<br>
+                Юр. адрес: г. Нижний Новгород, пр-кт Гагарина, д. 102, помещ. п3 офис 3<br>
+                ОКВЭД 69.20 — бухгалтерский учёт, аудит, налоговое консультирование
+            </div>
+            <div style="margin-top: 1.5rem; background:#f0f4fa; padding:1rem; border-radius:1rem;">
+                <i class="fas fa-chart-simple"></i> <strong>Акция:</strong> Бесплатная первичная консультация для новых клиентов.
+            </div>
+        </div>
+
+        <!-- Правая колонка (основной контент) -->
+        <div class="main-content">
+            <div class="hero-statement">
+                <h2>Ваш надёжный партнёр в финансах</h2>
+                <p>Полное бухгалтерское сопровождение, налоговый аудит, консультации. Работаем с 2024 года, уже 120+ клиентов доверяют нам.</p>
+                <div class="stats-badge">
+                    <div class="stat-item"><i class="fas fa-check-circle"></i> 98% без штрафов</div>
+                    <div class="stat-item"><i class="fas fa-clock"></i> 24/7 доступ к документам</div>
+                </div>
+            </div>
+
+            <!-- Услуги (нестандартные полоски) -->
+            <div class="services-strip">
+                <div class="strip-item"><i class="fas fa-book"></i> <strong>Бухгалтерское обслуживание</strong><br>под ключ</div>
+                <div class="strip-item"><i class="fas fa-chart-pie"></i> <strong>Финансовый аудит</strong><br>выявление рисков</div>
+                <div class="strip-item"><i class="fas fa-gavel"></i> <strong>Налоговое консультирование</strong><br>оптимизация</div>
+                <div class="strip-item"><i class="fas fa-file-signature"></i> <strong>Регистрация юрлиц</strong><br>и ИП</div>
+            </div>
+
+            <!-- Калькулятор налоговой нагрузки (интерактивный) -->
+            <div class="tax-block">
+                <div><strong>📊 Калькулятор налогов</strong><br>рассчитайте приблизительную нагрузку</div>
+                <select id="taxSys">
+                    <option value="usn6">УСН 6%</option>
+                    <option value="usn15">УСН 15%</option>
+                    <option value="osno">ОСНО</option>
+                </select>
+                <input type="number" id="income" placeholder="Доход, ₽" value="5000000">
+                <button id="calcTax" style="background:#2b9b6e; border:none; padding:0.5rem 1rem; border-radius:2rem; color:white;">Рассчитать</button>
+                <div id="taxResult" style="font-weight:bold; background:white; padding:0.3rem 1rem; border-radius:2rem;">0 ₽</div>
+            </div>
+
+            <!-- Цифры (преимущества) -->
+            <div class="numbers-row">
+                <div class="number-card">24/7<br><span style="font-size:1.9rem;">поддержка</span></div>
+            </div>
+
+            <!-- Дополнительный текст: что ещё делаем -->
+            <div style="background:#fafdff; padding:1rem; border-radius:24px; border-left:4px solid #2b9b6e;">
+                🔹 <strong>Восстановление бухгалтерского учёта</strong> — вернём порядок за 1-2 недели.<br>
+                🔹 <strong>Юридическое сопровождение</strong> — договоры, претензии, арбитраж.<br>
+                🔹 <strong>Налоговые проверки</strong> — полное сопровождение и защита.
+            </div>
+        </div>
+    </div>
+
+    <!-- Форма обратной связи (необычная) -->
+    <div class="form-unique">
+        <h3><i class="fas fa-pen-fancy"></i> Бесплатная консультация</h3>
+        <p>Оставьте заявку — мы перезвоним в течение 30 минут и ответим на любые вопросы по налогам и учёту.</p>
+        <form id="consultForm" style="margin-top: 1rem;">
+            <input type="text" id="consName" placeholder="Ваше имя / компания" style="width:100%; padding:0.8rem; margin-bottom:1rem; border-radius:2rem; border:1px solid #ccc;">
+            <input type="text" id="consPhone" placeholder="Телефон или e-mail" style="width:100%; padding:0.8rem; margin-bottom:1rem; border-radius:2rem; border:1px solid #ccc;">
+            <textarea id="consMsg" rows="2" placeholder="Кратко опишите вопрос" style="width:100%; padding:0.8rem; border-radius:1rem; border:1px solid #ccc;"></textarea>
+            <button type="submit" style="background:#2b9b6e; color:white; border:none; padding:0.8rem; width:100%; border-radius:2rem; font-weight:bold;">Отправить заявку →</button>
+        </form>
+        <div id="formMessage" style="margin-top:0.5rem; font-size:0.8rem;"></div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 ООО «Баланс» | ИНН 5262395644 | ОГРН 1245200015697 | Нижний Новгород</p>
+    <p>Бухгалтерские услуги, аудит, налоговое консультирование, регистрация бизнеса, восстановление учёта, юридическое сопровождение.</p>
+</footer>
+
+<script>
+    // калькулятор налогов
+    const calcBtn = document.getElementById('calcTax');
+    const taxResult = document.getElementById('taxResult');
+    calcBtn.addEventListener('click', () => {
+        let income = parseFloat(document.getElementById('income').value) || 0;
+        let system = document.getElementById('taxSys').value;
+        let tax = 0;
+        if(system === 'usn6') tax = income * 0.06;
+        else if(system === 'usn15') tax = (income - income*0.6) * 0.15;
+        else if(system === 'osno') tax = income * 0.2 + (income - income*0.7)*0.2;
+        taxResult.innerText = tax.toLocaleString() + ' ₽ (приблизительно)';
+    });
+
+    // форма
+    const form = document.getElementById('consultForm');
+    const msgDiv = document.getElementById('formMessage');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let name = document.getElementById('consName').value.trim();
+        let phone = document.getElementById('consPhone').value.trim();
+        if(!name || !phone) {
+            msgDiv.innerHTML = '❌ Заполните имя и телефон';
+            msgDiv.style.color = '#c0392b';
+            return;
+        }
+        msgDiv.innerHTML = '✅ Заявка отправлена! Мы свяжемся с вами.';
+        msgDiv.style.color = '#2b9b6e';
+        form.reset();
+        setTimeout(() => { msgDiv.innerHTML = ''; }, 3000);
+    });
+</script>
+</body>
+</html>
